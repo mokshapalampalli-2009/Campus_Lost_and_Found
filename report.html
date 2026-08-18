@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFind | Report</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #8B5CF6;
+            --purple-dark: #6D3DE5;
+            --pink: #FF5C8A;
+            --yellow: #FFD166;
+            --cyan: #5DE2E7;
+            --green: #7CFF6B;
+            --text: #242424;
+            --border: #eee8df;
+        }
+
+        body {
+            font-family: "Quicksand", sans-serif;
+            background: #f8f6ff;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .logo-mark {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: var(--purple);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, .25);
+        }
+
+        .logo small {
+            display: block;
+            margin-top: 2px;
+            color: #777;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .navlinks a {
+            position: relative;
+            padding: 8px 0;
+            transition: .2s;
+        }
+
+        .navlinks a:hover,
+        .navlinks a.active {
+            color: var(--purple);
+        }
+
+        .navlinks a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            border-radius: 10px;
+            background: var(--purple);
+        }
+
+
+        /* =========================
+           REPORT BACKGROUND
+        ========================= */
+
+        .report-section {
+            min-height: calc(100vh - 76px);
+            padding: 75px 0;
+
+            background:
+                radial-gradient(
+                    circle at 8% 15%,
+                    rgba(139, 92, 246, .20),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 92% 80%,
+                    rgba(255, 92, 138, .16),
+                    transparent 30%
+                ),
+                #f8f6ff;
+        }
+
+
+        /* =========================
+           REPORT LAYOUT
+        ========================= */
+
+        .report-wrapper {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+
+        /* =========================
+           LEFT SIDE
+        ========================= */
+
+        .report-intro {
+            padding: 20px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 14px;
+            border-radius: 99px;
+            background: #eee7ff;
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .report-intro h1 {
+            margin-top: 22px;
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.03;
+            letter-spacing: -2.5px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                var(--purple),
+                var(--pink)
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .report-intro > p {
+            max-width: 500px;
+            margin-top: 22px;
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           TIPS
+        ========================= */
+
+        .report-tips {
+            display: grid;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .report-tip {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            padding: 17px;
+
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            box-shadow: 0 8px 20px rgba(36, 36, 36, .04);
+
+            transition: .25s;
+        }
+
+        .report-tip:hover {
+            transform: translateX(6px);
+            box-shadow: 0 15px 30px rgba(36, 36, 36, .09);
+        }
+
+        .report-tip-icon {
+            width: 48px;
+            height: 48px;
+
+            flex-shrink: 0;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 14px;
+
+            background: #f1ebff;
+
+            font-size: 22px;
+        }
+
+        .report-tip:nth-child(2) .report-tip-icon {
+            background: #fff2c9;
+        }
+
+        .report-tip:nth-child(3) .report-tip-icon {
+            background: #eaffdf;
+        }
+
+        .report-tip strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .report-tip small {
+            display: block;
+            margin-top: 4px;
+            color: #777;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .report-card {
+            padding: 38px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 25px 60px rgba(36, 36, 36, .12);
+        }
+
+        .report-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .report-number {
+            width: 50px;
+            height: 50px;
+
+            flex-shrink: 0;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 15px;
+
+            background: var(--purple);
+
+            color: white;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            box-shadow:
+                0 9px 20px rgba(139, 92, 246, .25);
+        }
+
+        .report-card-header h2 {
+            font-size: 25px;
+        }
+
+        .report-card-header p {
+            margin-top: 3px;
+            color: #777;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        #reportForm {
+            display: grid;
+            gap: 15px;
+        }
+
+        .report-form-group {
+            display: grid;
+            gap: 7px;
+        }
+
+        .report-form-group label {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .report-form-group input,
+        .report-form-group select,
+        .report-form-group textarea {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            outline: none;
+
+            background: white;
+
+            color: var(--text);
+
+            transition: .2s;
+        }
+
+        .report-form-group input:focus,
+        .report-form-group select:focus,
+        .report-form-group textarea:focus {
+            border-color: var(--purple);
+
+            box-shadow:
+                0 0 0 4px rgba(139, 92, 246, .10);
+        }
+
+        .report-form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+
+        /* =========================
+           UPLOAD
+        ========================= */
+
+        .report-upload {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 15px;
+
+            border: 2px dashed #d9ccff;
+
+            border-radius: 16px;
+
+            background: #faf8ff;
+        }
+
+        .report-upload > span {
+            width: 44px;
+            height: 44px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 13px;
+
+            background: #eee7ff;
+
+            font-size: 21px;
+        }
+
+        .report-upload strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .report-upload small {
+            display: block;
+            margin-top: 3px;
+            color: #888;
+            font-size: 10px;
+        }
+
+        .report-upload input {
+            margin-left: auto;
+            max-width: 190px;
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .report-submit {
+            width: 100%;
+
+            margin-top: 5px;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background: linear-gradient(
+                90deg,
+                var(--purple),
+                var(--purple-dark)
+            );
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 22px rgba(139, 92, 246, .25);
+
+            transition: .25s;
+        }
+
+        .report-submit:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(139, 92, 246, .32);
+        }
+
+        .report-note {
+            text-align: center;
+            color: #999;
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            padding: 45px 0 20px;
+            background: #111;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer .logo {
+            color: white;
+        }
+
+        .footer .logo small {
+            color: #aaa;
+        }
+
+        .footer-brand p {
+            max-width: 400px;
+            margin-top: 12px;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            color: #ddd;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: 35px;
+            padding-top: 18px;
+
+            border-top: 1px solid rgba(255,255,255,.12);
+
+            color: #888;
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .report-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .report-intro {
+                padding: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                height: 68px;
+            }
+
+            .navlinks {
+                display: none;
+            }
+
+            .report-section {
+                padding: 45px 0;
+            }
+
+            .report-intro h1 {
+                font-size: 42px;
+            }
+
+            .report-card {
+                padding: 25px 20px;
+                border-radius: 23px;
+            }
+
+            .report-upload {
+                flex-wrap: wrap;
+            }
+
+            .report-upload input {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="topbar">
+
+    <div class="container nav">
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-mark">
+                ✦
+            </span>
+
+            <span>
+                CampusFind
+
+                <small>
+                    Lost Today, Found Tomorrow
+                </small>
+
+            </span>
+
+        </a>
+
+
+        <nav class="navlinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="lost.html">
+                Lost Items
+            </a>
+
+            <a href="found.html">
+                Found Items
+            </a>
+
+            <a href="report.html" class="active">
+                Report
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     REPORT
+========================================================= -->
+
+<main>
+
+<section class="report-section">
+
+    <div class="container">
+
+        <div class="report-wrapper">
+
+
+            <!-- LEFT -->
+
+            <div class="report-intro">
+
+                <span class="badge">
+                    💜 Help the campus community
+                </span>
+
+
+                <h1>
+
+                    Lost something?
+
+                    <span class="gradient-text">
+                        Found something?
+                    </span>
+
+                </h1>
+
+
+                <p>
+                    Report it here and help reconnect lost
+                    belongings with their owners.
+                </p>
+
+
+                <div class="report-tips">
+
+
+                    <div class="report-tip">
+
+                        <span class="report-tip-icon">
+                            📝
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Give useful details
+                            </strong>
+
+                            <small>
+                                Add the item name, location
+                                and description.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-tip">
+
+                        <span class="report-tip-icon">
+                            📸
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Add a photo
+                            </strong>
+
+                            <small>
+                                A clear image makes
+                                identification easier.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-tip">
+
+                        <span class="report-tip-icon">
+                            🤝
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Help someone find it
+                            </strong>
+
+                            <small>
+                                Your report could reunite
+                                someone with their belongings.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT FORM -->
+
+            <div class="report-card">
+
+
+                <div class="report-card-header">
+
+                    <span class="report-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Report an Item
+                        </h2>
+
+                        <p>
+                            Fill in the details below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <form
+                    id="reportForm"
+                    action="#"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+
+                    <div class="report-form-group">
+
+                        <label for="reportType">
+                            What happened?
+                        </label>
+
+                        <select
+                            id="reportType"
+                            name="reportType"
+                            required
+                        >
+
+                            <option value="">
+                                Select one
+                            </option>
+
+                            <option value="lost">
+                                I Lost Something
+                            </option>
+
+                            <option value="found">
+                                I Found Something
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="itemName">
+                            Item Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="itemName"
+                            name="itemName"
+                            placeholder="Example: Black Backpack"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="Electronics">
+                                📱 Electronics
+                            </option>
+
+                            <option value="Bags">
+                                🎒 Bags
+                            </option>
+
+                            <option value="Wallets">
+                                👛 Wallets
+                            </option>
+
+                            <option value="Keys">
+                                🔑 Keys
+                            </option>
+
+                            <option value="Books">
+                                📚 Books
+                            </option>
+
+                            <option value="ID Cards">
+                                🪪 ID Cards
+                            </option>
+
+                            <option value="Clothing">
+                                👕 Clothing
+                            </option>
+
+                            <option value="Other">
+                                📦 Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="location">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Example: Library, Block A"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="date">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe the item — colour, brand, marks, stickers, etc."
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="image">
+                            Upload Image
+                        </label>
+
+                        <div class="report-upload">
+
+                            <span>
+                                📸
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Add an item photo
+                                </strong>
+
+                                <small>
+                                    JPG, PNG or JPEG
+                                </small>
+
+                            </div>
+
+                            <input
+                                type="file"
+                                id="image"
+                                name="image"
+                                accept="image/*"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="report-form-group">
+
+                        <label for="contact">
+                            Contact Information
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contact"
+                            name="contact"
+                            placeholder="Email or phone number"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="report-submit"
+                    >
+                        Submit Report ✨
+                    </button>
+
+
+                    <p class="report-note">
+                        🔒 Your information will only be used
+                        to help return the item.
+                    </p>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-mark">
+                        ✦
+                    </span>
+
+                    <span>
+
+                        CampusFind
+
+                        <small>
+                            Lost Today, Found Tomorrow
+                        </small>
+
+                    </span>
+
+                </a>
+
+
+                <p>
+                    Helping campus communities reconnect
+                    people with their lost belongings.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="lost.html">
+                    Lost Items
+                </a>
+
+                <a href="found.html">
+                    Found Items
+                </a>
+
+                <a href="report.html">
+                    Report
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 CampusFind
+            </span>
+
+            <span>
+                Lost today. Found tomorrow. 💜
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>

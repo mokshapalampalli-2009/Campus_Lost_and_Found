@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CampusFind | Items</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<header class="topbar">
+
+    <div class="container nav">
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-mark">
+                ✦
+            </span>
+
+            <span>
+                CampusFind
+                <small>Lost Today, Found Tomorrow</small>
+            </span>
+
+        </a>
+
+
+        <nav class="navlinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="items.html" class="active">
+                Lost Items
+            </a>
+
+            <a href="items.html">
+                Found Items
+            </a>
+
+            <a href="report.html">
+                Report
+            </a>
+
+        </nav>
+
+
+        <a
+            href="auth.html"
+            class="btn btn-primary btn-small"
+        >
+            Login
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="badge">
+                Campus Reports 🔎
+            </span>
+
+            <h1>
+                Lost & Found
+            </h1>
+
+            <p>
+                Find something that looks familiar?
+                Maybe it's yours 👀
+            </p>
+
+        </div>
+
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchItems"
+                placeholder="Search items..."
+            >
+
+
+            <select id="typeFilter">
+
+                <option value="all">
+                    All Items
+                </option>
+
+                <option value="lost">
+                    Lost
+                </option>
+
+                <option value="found">
+                    Found
+                </option>
+
+            </select>
+
+
+            <select id="categoryFilter">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option value="Bags">
+                    Bags
+                </option>
+
+                <option value="Electronics">
+                    Electronics
+                </option>
+
+                <option value="Wallets">
+                    Wallets
+                </option>
+
+                <option value="Keys">
+                    Keys
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            class="items-grid"
+            id="itemsGrid"
+        >
+
+            <!-- JavaScript will load items here -->
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+
+    CampusFind · Lost today. Found tomorrow. 💜
+
+</footer>
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
